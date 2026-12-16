@@ -390,7 +390,7 @@ function rOc(){const el=$('#oc'),p=ocParse();
    <div class="sec" style="margin-top:26px">Checklist desta vez</div>${its.length?its.map(tarefaHTML).join(''):'<p class="vazio">Nada.</p>'}
   </div><div>
    <div class="card"><div class="sec" style="margin-top:0">Responsáveis</div><div><b>${esc(a.todos?'Todos (presença obrigatória)':lista(a.responsaveis||[])||'—')}</b></div>
-    <div class="acts" style="margin:10px 0 0">${(a.todos?[]:(a.responsaveis||[]).filter(n=>n!==me)).map(n=>waBtn(n,`Oi, ${n}! Sobre ${a.nome} de ${fdia(d)}: `,'Falar com '+n)).join('')}${cvBtn(a)}<button class="pill" type="button" data-at="${esc(a.k)}">Atividade em geral</button></div>
+    <div class="acts" style="margin:10px 0 0">${(a.todos?[]:(a.responsaveis||[]).filter(n=>n!==me)).map(n=>waBtn(n,`Oi, ${n}! Sobre ${a.nome} de ${fdia(d)}: `,'Falar com '+n)).join('')}${a.todos?'':cvBtn(a)}<button class="pill" type="button" data-at="${esc(a.k)}">Atividade em geral</button></div>
     ${a.notas?'<div class="sec">Notas</div><div style="white-space:pre-wrap">'+esc(a.notas)+'</div>':''}</div>
    <div class="sec" style="margin-top:22px">Atualizações desta vez</div>
    <form class="card" id="fou"><label>${me?'Escrever como '+esc(me):'Escolha "Eu sou" no topo para assinar'}<textarea id="fou-t" required></textarea></label><button class="btn">Publicar</button></form>
