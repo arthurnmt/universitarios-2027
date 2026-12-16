@@ -335,7 +335,7 @@ function rMinhas(){const me=eu(),el=$('#mi-l');
   $('#mi-t').textContent=me?'Minhas atividades · '+me:'Minhas atividades';
   if(!me){el.innerHTML='<p class="vazio">Escolha seu nome em "Eu sou", no topo, para ver suas atividades.</p>';return}
   const L=ats().filter(a=>(a.responsaveis||[]).includes(me));
-  el.innerHTML=L.length?L.map(a=>{const prox=ocorr(a,hoje(),add(hoje(),120)).slice(0,3),outros=(a.responsaveis||[]).filter(n=>n!==me),u=updsDe(a.k)[0];
+  el.innerHTML=L.length?L.map(a=>{const prox=ocorr(a,hoje(),add(hoje(),120)).slice(0,3),outros=a.todos?[]:(a.responsaveis||[]).filter(n=>n!==me),u=updsDe(a.k)[0];
     const lb=(a.lembretes||[]).map(l=>{const o=-(+l.off||0);return `<li>${o?o+' dia'+(o>1?'s':'')+' antes':'No dia'}: ${esc(l.txt)}</li>`}).join('');
     return `<div class="card"><h3 style="font-size:1.1rem">${esc(a.nome)}</h3><div class="qm">${esc(regraTxt(a))}</div>
     <div class="sec">Próximas datas</div><div>${prox.length?prox.map(d=>`<a href="${esc(ohref(a,d))}">${esc(fdia(efd(a,d)))}</a>`).join('<br>'):'<span class="vazio">'+((a.regra||{}).tipo==='datas'?'Cadastre a data acima quando o padre avisar.':'Nenhuma')+'</span>'}</div>
