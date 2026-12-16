@@ -59,6 +59,7 @@ h3{font:700 1rem var(--display);margin:0}
 .pill.wa{background:var(--wa);border-color:var(--wa);color:#fff}
 .pill.off{opacity:.55}
 .pill.cv{background:#7d2ae8;border-color:#7d2ae8;color:#fff}
+.pill.ft{background:#1e8e3e;border-color:#1e8e3e;color:#fff}.pill.up{cursor:pointer;display:inline-flex;align-items:center;margin:0;flex-direction:row;font-weight:700}.upst:empty{display:none}.upst{margin-top:6px}
 .tag{display:inline-block;font:700 .72rem var(--body);border-radius:99px;padding:1px 9px;background:var(--soft);color:var(--blue);vertical-align:2px;margin-left:6px}
 .tag.w{background:light-dark(#fde9da,#4a2a12);color:var(--warn)}
 .vazio{color:var(--muted);font-style:italic}
@@ -191,7 +192,8 @@ textarea{min-height:90px;resize:vertical}
       <label>WhatsApp<input id="np-w" inputmode="tel" placeholder="(61) 99999-9999"></label>
       <button class="btn">Adicionar pessoa</button>
     </form>
-    <div class="card" style="margin-top:16px"><label style="margin:0">Link do Canva com os cards de anúncio (aparece em toda tarefa de divulgar ou lembrar o grupo)<input id="cv-g" type="url" placeholder="https://www.canva.com/…"></label></div>
+    <div class="card" style="margin-top:16px"><label style="margin:0">Link do Canva com os cards de anúncio (aparece em toda tarefa de divulgar ou lembrar o grupo)<input id="cv-g" type="url" placeholder="https://www.canva.com/…"></label>
+      <label style="margin:14px 0 0">Envio de fotos: endereço do serviço do Google (termina em /exec). Com ele preenchido, aparece "Enviar fotos" em cada atividade<input id="fu-g" type="url" placeholder="https://script.google.com/macros/s/…/exec"></label></div>
     <div class="aviso"><b>Receber avisos no celular:</b> em cada pessoa, "Baixar agenda" gera um arquivo de calendário com as tarefas dos próximos 6 meses, cada uma com alarme. Abra o arquivo no celular e ele entra no Google Agenda ou no Calendário do iPhone. Refaça quando as datas mudarem.</div>
   </section>
 </main>
@@ -210,9 +212,13 @@ const NTH={1:'Primeiro',2:'Segundo',3:'Terceiro',4:'Quarto','-1':'Último'};
 const st=$('#status');let stT;
 const say=(t,keep)=>{st.textContent=t;clearTimeout(stT);if(!keep)stT=setTimeout(()=>st.textContent='',2500)};
 
-let db=null,dl=null,A={},P={},U={},F={},C={},O={};
+let K0='',db=null,dl=null,A={},P={},U={},F={},C={},O={};
 const canva=a=>{const u=String((a&&a.canva)||C.geral?.canva||'').trim();return /^https:\/\//.test(u)?u:''};
 const ANUN=/divulg|avis|lembr|anunci/i;
+const fotosUrl=a=>{const u=String((a&&a.fotos)||'').trim();return /^https:\/\//.test(u)?u:''};
+const fotosApi=()=>{const u=String(C.geral?.fotosApi||'').trim();return /^https:\/\/script\.google\.com\//.test(u)?u:''};
+const pastaBtn=a=>{const u=fotosUrl(a);return u?`<a class="pill ft" href="${esc(u)}" target="_blank" rel="noopener">Fotos no Drive</a>`:''};
+const upBtn=(a,mes)=>fotosApi()&&fotosUrl(a)?`<label class="pill ft up">Enviar fotos<input type="file" accept="image/*" multiple hidden data-up="${esc(a.k)}" ${mes?`data-mes="${esc(mes)}"`:''}></label>`:'';
 const cvBtn=a=>{const u=canva(a);return u?`<a class="pill cv" href="${esc(u)}" target="_blank" rel="noopener">Cards no Canva</a>`:''};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
@@ -342,6 +348,7 @@ function rMinhas(){const me=eu(),el=$('#mi-l');
     ${lb?'<div class="sec">O que fazer</div><ul style="margin:0;padding-left:20px">'+lb+'</ul>':''}
     ${a.notas?'<div class="sec">Notas</div><div style="white-space:pre-wrap">'+esc(a.notas)+'</div>':''}
     ${outros.length?'<div class="sec">Sua dupla</div><div class="acts" style="margin:0">'+outros.map(n=>waBtn(n,`Oi, ${n}! Aqui é ${me}. Vamos conversar sobre ${a.nome}${prox[0]?' ('+fdia(prox[0])+')':''}?`,'Falar com '+n)).join('')+'</div>':''}
+    ${fotosUrl(a)?'<div class="acts" style="margin:12px 0 0">'+pastaBtn(a)+'</div>':''}
     <div class="sec">Última atualização</div>${u?updHTML(u):'<p class="vazio" style="margin:0">Nenhuma ainda.</p>'}
     <div class="acts" style="margin-top:12px"><button class="btn" data-at="${esc(a.k)}">Abrir e escrever atualização</button>${cvBtn(a)}</div></div>`}).join(''):'<p class="vazio">Você não é responsável por nenhuma atividade.</p>'}
 
@@ -391,7 +398,8 @@ function rOc(){const el=$('#oc'),p=ocParse();
   </div><div>
    <div class="card"><div class="sec" style="margin-top:0">Responsáveis</div><div><b>${esc(a.todos?'Todos (presença obrigatória)':lista(a.responsaveis||[])||'—')}</b></div>
     <div class="acts" style="margin:10px 0 0">${(a.todos?[]:(a.responsaveis||[]).filter(n=>n!==me)).map(n=>waBtn(n,`Oi, ${n}! Sobre ${a.nome} de ${fdia(d)}: `,'Falar com '+n)).join('')}${a.todos?'':cvBtn(a)}<button class="pill" type="button" data-at="${esc(a.k)}">Atividade em geral</button></div>
-    ${a.notas?'<div class="sec">Notas</div><div style="white-space:pre-wrap">'+esc(a.notas)+'</div>':''}</div>
+    ${a.notas?'<div class="sec">Notas</div><div style="white-space:pre-wrap">'+esc(a.notas)+'</div>':''}
+    ${fotosUrl(a)?`<div class="sec">Fotos desta vez</div><div class="acts" style="margin:0">${upBtn(a,ymd(d).slice(0,7)).replace('data-mes=',`data-dia="${esc(ymd(d))}" data-mes=`)}${pastaBtn(a)}</div><div class="qm upst"></div>${fotosApi()?`<div class="qm">Os arquivos recebem o nome ${esc(fotoNome(a,ymd(d).slice(0,7)))}, ${esc(fotoNome(a,ymd(d).slice(0,7)))}_2…</div>`:''}`:''}</div>
    <div class="sec" style="margin-top:22px">Atualizações desta vez</div>
    <form class="card" id="fou"><label>${me?'Escrever como '+esc(me):'Escolha "Eu sou" no topo para assinar'}<textarea id="fou-t" required></textarea></label><button class="btn">Publicar</button></form>
    <div class="card" style="margin-top:10px">${ups.map(u=>updHTML(u)).join('')||'<p class="vazio" style="margin:0">Nenhuma ainda.</p>'}</div>
@@ -405,7 +413,7 @@ $('#oc').addEventListener('submit',async e=>{e.preventDefault();const p=ocParse(
   if(e.target.id==='fou'){const tx=$('#fou-t').value.trim();if(!tx)return;const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7),v={at:p.a.k,oc:p.ds,autor:eu()||'Sem nome',texto:tx,ts:Date.now()};
     if(await w(()=>db.doc('updates/'+id).set(v),'Atualização publicada')){U[id]=v;if(!ocDirty)rOc();rUltimas()}}});
 
-function render(){if(GATE){$('#ag-l').innerHTML=GATE;$('#mi-l').innerHTML=GATE;return}if(view==='oc'&&!ocDirty&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#oc form')))rOc();const g=$('#cv-g');if(g&&document.activeElement!==g)g.value=C.geral?.canva||'';rPessoas();rDatas();rMinhas();rCal();rAgenda();rDuplas();rUltimas();rLista();if(cur&&$('#dlg').open&&!editando&&$('#d-u'))$('#d-u').innerHTML=updsDe(cur).map(u=>updHTML(u)).join('')||'<p class="vazio">Nenhuma atualização ainda.</p>'}
+function render(){if(GATE){$('#ag-l').innerHTML=GATE;$('#mi-l').innerHTML=GATE;return}if(view==='oc'&&!ocDirty&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#oc form')))rOc();const g=$('#cv-g');if(g&&document.activeElement!==g)g.value=C.geral?.canva||'';const fg=$('#fu-g');if(fg&&document.activeElement!==fg)fg.value=C.geral?.fotosApi||'';rPessoas();rDatas();rMinhas();rCal();rAgenda();rDuplas();rUltimas();rLista();if(cur&&$('#dlg').open&&!editando&&$('#d-u'))$('#d-u').innerHTML=updsDe(cur).map(u=>updHTML(u)).join('')||'<p class="vazio">Nenhuma atualização ainda.</p>'}
 
 /* diálogo */
 let cur=null,editando=false;const dlg=$('#dlg');
@@ -418,6 +426,7 @@ function abrir(k){const a=A[k];if(!a)return;cur=k;editando=false;$('#d-t').textC
   $('#d-b').innerHTML=`<dl class="kv"><dt>Quando</dt><dd>${esc(regraTxt(a))}${a.horario?' · '+esc(a.horario):''}</dd><dt>Responsáveis</dt><dd><b>${esc(a.todos?'Todos (presença obrigatória)':lista(r)||'—')}</b></dd><dt>Próximas datas</dt><dd>${prox.length?prox.map(d=>`<a href="${esc(ohref(a,d))}">${esc(fdia(efd(a,d)))}</a>`).join('\n'):'Nenhuma definida'}</dd>${a.notas?`<dt>Notas</dt><dd>${esc(a.notas)}</dd>`:''}</dl>${datasEd}
   <div class="sec">Lembretes de cada responsável</div>${L?'<ul style="margin:0;padding-left:20px">'+L+'</ul>':'<p class="vazio">Nenhum lembrete.</p>'}
   ${a.todos?'':`<div class="sec">Contato e anúncio</div><div class="acts" style="margin:0">${ct||'<span class="vazio">Sem responsável</span>'}${cvBtn(a)}</div>`}
+  ${fotosUrl(a)?`<div class="sec">Fotos</div><div class="acts" style="margin:0;align-items:center">${fotosApi()?`<label style="margin:0;flex-direction:row;align-items:center;gap:8px">Mês<input type="month" id="d-fm" value="${esc(ymd(hoje()).slice(0,7))}" style="width:auto"></label>`+upBtn({...a,k},''):''}${pastaBtn(a)}</div><div class="qm upst"></div>`:''}
   <div class="sec">Atualizações</div><form id="fu"><label>${me?'Escrever como '+esc(me):'Escolha "Eu sou" no topo para assinar'}<textarea id="fu-t" required placeholder="Ex.: convidei 3 pessoas, falta confirmar o local…"></textarea></label><button class="btn">Publicar atualização</button></form><div id="d-u" style="margin-top:12px">${updsDe(k).map(u=>updHTML(u)).join('')||'<p class="vazio">Nenhuma atualização ainda.</p>'}</div>`;
   if(!dlg.open)dlg.showModal()}
 function editar(k){const a=A[k],r=a.regra||{tipo:'semanal',dia:6};editando=true;$('#d-e').textContent='Cancelar';
@@ -434,6 +443,7 @@ function editar(k){const a=A[k],r=a.regra||{tipo:'semanal',dia:6};editando=true;
   <div data-r="datas"><label>Datas (uma por linha, AAAA-MM-DD)<textarea id="e-ds">${esc((a.datas||[]).join('\n'))}</textarea></label></div>
   <div class="sec">Responsáveis</div><div class="chips">${pessoasOrd().map(p=>`<label><input type="checkbox" value="${esc(p.nome)}" ${(a.responsaveis||[]).includes(p.nome)?'checked':''}>${esc(p.nome)}</label>`).join('')}</div>
   <div class="sec">Lembretes</div><div id="e-l"></div><button type="button" class="btn s" id="e-la">+ Lembrete</button>
+  <label style="margin-top:16px">Pasta de fotos no Google Drive<input id="e-ft" type="url" value="${esc(a.fotos||'')}" placeholder="https://drive.google.com/drive/folders/…"></label>
   <label style="margin-top:16px">Link do Canva só desta atividade (opcional; se vazio, usa o link geral)<input id="e-cv" type="url" value="${esc(a.canva||'')}" placeholder="https://www.canva.com/…"></label>
   <label>Notas<textarea id="e-o">${esc(a.notas||'')}</textarea></label>
   <div class="row" style="margin-top:10px"><button class="btn">Salvar</button><button type="button" class="btn d" id="e-x">Apagar atividade</button></div></form>`;
@@ -442,13 +452,28 @@ function addL(l={off:-1,hora:'08:00',txt:''}){const d=document.createElement('di
   d.innerHTML=`<label>Dias antes<input type="number" min="0" max="60" value="${esc(-(+l.off||0))}"></label><label>Hora<input type="time" value="${esc(l.hora||'08:00')}"></label><label>O que fazer<input value="${esc(l.txt)}" placeholder="Divulgar no grupo"></label><button type="button" class="btn d" aria-label="Remover">✕</button>`;
   d.lastChild.onclick=()=>d.remove();$('#e-l').append(d)}
 function sync(){const t=$('#e-t')?.value;document.querySelectorAll('#fe [data-r]').forEach(e=>e.hidden=!e.dataset.r.split(' ').includes(t))}
+const PREF={palestra:'Palestra',tertulia:'Tertulia',cinedebate:'Cinedebate',visita:'Visita',excursoes:'Excursao',meditacao:'Meditacao','recolhimento-universitaria':'RecolhimentoUniv','recolhimento-ceac':'RecolhimentoCEAC'};
+const fotoNome=(a,mes)=>(PREF[a.k]||String(a.nome||'Foto').normalize('NFD').replace(/[^A-Za-z0-9]/g,''))+String(mes).slice(5,7);
+async function prepFoto(f){
+  if(f.size<1.5e6&&/^image\/(jpeg|png|webp)$/.test(f.type))return{tipo:f.type,blob:f};
+  try{const b=await createImageBitmap(f),m=2400,r=Math.min(1,m/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*r);c.height=Math.round(b.height*r);
+    c.getContext('2d').drawImage(b,0,0,c.width,c.height);const bl=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.88));if(bl)return{tipo:'image/jpeg',blob:bl}}catch(_){}
+  return{tipo:f.type||'image/jpeg',blob:f}}
+const b64=bl=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(bl)});
+async function enviarFotos(inp){const k=inp.dataset.up,a=A[k],api=fotosApi(),fs=[...inp.files];inp.value='';if(!a||!api||!fs.length)return;
+  const box=inp.closest('.card,#d-b,.cols>div')||document,st=box.querySelector('.upst'),mes=inp.dataset.mes||($('#d-fm')&&$('#d-fm').value)||ymd(hoje()).slice(0,7);
+  const msg=t=>{if(st)st.textContent=t;say(t,1)};let ok=0,nomes=[];
+  for(let i=0;i<fs.length;i++){msg(`Enviando foto ${i+1} de ${fs.length}…`);
+    try{const p=await prepFoto(fs[i]);const r=await fetch(api,{method:'POST',body:JSON.stringify({k:K0,atividade:k,mes,tipo:p.tipo,dados:await b64(p.blob),autor:eu()||'',data:inp.dataset.mes?inp.dataset.dia||'':''})}).then(x=>x.json());
+      if(r&&r.ok){ok++;nomes.push(r.nome)}else msg('Erro: '+((r&&r.erro)||'não foi possível enviar'))}catch(e){msg('Erro ao enviar a foto '+(i+1)+'. Confira a internet e tente de novo.')}}
+  if(ok)msg(`${ok} foto${ok>1?'s':''} salva${ok>1?'s':''} no Drive: ${nomes.join(', ')}`);setTimeout(()=>say(''),4000)}
 async function salvarA(){const k=cur,a=A[k],t=$('#e-t').value,r={tipo:t};
   if(t!=='datas')r.dia=+$('#e-d').value;if(t==='mensal'){r.semana=+$('#e-s').value;r.intervalo=+$('#e-i').value;r.inicio=$('#e-m').value||'2027-01'}
   const v={...a,nome:$('#e-n').value.trim(),grupo:$('#e-g').value,horario:$('#e-h').value,regra:r,comoDefinir:$('#e-c').value.trim(),
     datas:$('#e-ds').value.split(/\s+/).filter(s=>/^\d{4}-\d{2}-\d{2}$/.test(s)).sort(),
     responsaveis:[...document.querySelectorAll('#fe .chips input:checked')].map(i=>i.value),
     lembretes:[...document.querySelectorAll('#e-l .lbr')].map(d=>{const i=d.querySelectorAll('input');return{off:-Math.abs(+i[0].value||0),hora:i[1].value,txt:i[2].value.trim()}}).filter(l=>l.txt),
-    notas:$('#e-o').value,canva:$('#e-cv').value.trim()};
+    notas:$('#e-o').value,canva:$('#e-cv').value.trim(),fotos:$('#e-ft').value.trim()};
   await w(()=>db.doc('atividades/'+k).set(v),'Atividade salva');A[k]=v;abrir(k);render()}
 async function w(fn,ok){if(!db){say('Sem conexão com os dados');return false}say('Salvando…',1);try{await fn();say(ok||'Salvo');return true}catch(e){say('Não foi possível salvar. Você precisa ter acesso de edição.',1);return false}}
 
@@ -473,6 +498,8 @@ document.addEventListener('change',async e=>{const t=e.target;
     else{if(await w(()=>db.doc('feitos/'+k).delete(),'Desmarcado'))delete F[k];else t.checked=true}rAgenda();rCal();rMinhas();if(view==='oc'&&!ocDirty)rOc()}
   if(t.dataset.ph){const id=t.dataset.ph,v={...P[id],whatsapp:t.value.trim()};if(await w(()=>db.doc('pessoas/'+id).set(v),'WhatsApp salvo'))P[id]=v;render()}
   if(t.id==='cv-g'){const u=t.value.trim();if(u&&!/^https:\/\//.test(u))return say('O link precisa começar com https://',1);const v={...(C.geral||{}),canva:u};if(await w(()=>db.doc('config/geral').set(v),'Link do Canva salvo'))C.geral=v;render()}
+  if(t.id==='fu-g'){const u=t.value.trim();if(u&&!/^https:\/\/script\.google\.com\//.test(u))return say('O endereço precisa começar com https://script.google.com/',1);const v={...(C.geral||{}),fotosApi:u};if(await w(()=>db.doc('config/geral').set(v),'Envio de fotos configurado'))C.geral=v;render()}
+  if(t.dataset.up)enviarFotos(t);
   if(t.id==='eu'){try{localStorage.setItem('univ2027:eu',t.value)}catch(_){}render()}});
 $('#novaP').addEventListener('submit',async e=>{e.preventDefault();const n=$('#np-n').value.trim();if(!n||pessoa(n))return say('Esse nome já existe');
   const id=n.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+Date.now().toString(36),v={nome:n,whatsapp:$('#np-w').value.trim()};
@@ -508,7 +535,7 @@ async function importar(b){b.disabled=true;say('Importando…',1);try{const j=aw
   try{if(K)localStorage.setItem('univ2027:k',K);else K=localStorage.getItem('univ2027:k')||''}catch(e){}
   if(!/^[A-Za-z0-9_-]{20,}$/.test(K)){gate('<div class="card"><p style="margin:0">Este site é privado. Abra pelo link que o Arthur enviou.</p></div>');return}
   if(!window.firebase||!cfg||!cfg.apiKey||/COLE/.test(cfg.apiKey)){gate('<p class="vazio">Falta configurar o Firebase (arquivo config.js). Veja o README.</p>');return}
-  firebase.initializeApp(cfg);const fdb=firebase.firestore(),base='grupos/'+K+'/';
+  K0=K;firebase.initializeApp(cfg);const fdb=firebase.firestore(),base='grupos/'+K+'/';
   db={doc:p=>fdb.doc(base+p),collection:c=>fdb.collection(base+c)};
   say('Carregando…',1);let first=true;
   const sub=(col,set)=>db.collection(col).onSnapshot(s=>{const m={};s.docs.forEach(x=>m[x.id]=x.data());set(m);

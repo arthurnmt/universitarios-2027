@@ -32,7 +32,8 @@
    },
    "responsaveis": [
     "Henrique"
-   ]
+   ],
+   "fotos": "https://drive.google.com/drive/folders/1MrxvSKFdmEB7I0Gq_7wYQxysjb4G3q5Q"
   },
   "excursoes": {
    "grupo": "fds",
@@ -66,7 +67,8 @@
    },
    "responsaveis": [
     "Arthur"
-   ]
+   ],
+   "fotos": "https://drive.google.com/drive/folders/1YRGq0cWcY_smq63b2_ulTeK7XyD27MNw"
   },
   "meditacao": {
    "comoDefinir": "O Pe. Jorge avisa antes: cadastre aqui a quarta-feira em que ele estará",
@@ -95,7 +97,8 @@
    "responsaveis": [
     "Gabriel"
    ],
-   "umPorMes": true
+   "umPorMes": true,
+   "fotos": "https://drive.google.com/drive/folders/1r33WuGzbRP4D9vmwtdDDSb-iK7M5YfWp"
   },
   "palestra": {
    "grupo": "semana",
@@ -117,7 +120,8 @@
    "responsaveis": [
     "Henrique",
     "Arthur"
-   ]
+   ],
+   "fotos": "https://drive.google.com/drive/folders/1Y2AUf8GbSxuTBG3ZBO0IIPJswId_3zUy"
   },
   "recolhimento-ceac": {
    "grupo": "compromisso",
@@ -147,7 +151,8 @@
     "Henrique",
     "Rafael"
    ],
-   "todos": true
+   "todos": true,
+   "fotos": "https://drive.google.com/drive/folders/1whl-i6c8iasmBSwP-AVmmWLVC1V7mBKM"
   },
   "recolhimento-universitaria": {
    "comoDefinir": "Cadastre as terças-feiras dos recolhimentos já divulgadas (uma por mês)",
@@ -176,7 +181,8 @@
    "responsaveis": [
     "Gabriel"
    ],
-   "umPorMes": true
+   "umPorMes": true,
+   "fotos": "https://drive.google.com/drive/folders/1sp7lpfIISXR1FN87eMToH4LxYfvkObbn"
   },
   "tertulia": {
    "grupo": "semana",
@@ -197,7 +203,8 @@
    },
    "responsaveis": [
     "Caio"
-   ]
+   ],
+   "fotos": "https://drive.google.com/drive/folders/1FcJOfW-wgb_CLqYdlklVwWCwGyXuCep1"
   },
   "visita": {
    "grupo": "fds",
@@ -227,7 +234,8 @@
    "responsaveis": [
     "Breno",
     "Rafael"
-   ]
+   ],
+   "fotos": "https://drive.google.com/drive/folders/1JPeQzH73OzE2WofoLsjJf7e0b-mbDhXU"
   }
  },
  "pessoas": {
