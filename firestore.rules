@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Os dados ficam em grupos/{chave}/...; só quem tem o link (com a chave) chega neles.
+    // Ninguém consegue listar as chaves existentes.
+    match /grupos/{chave}/{colecao}/{doc} {
+      allow read, write: if chave.size() >= 20
+        && colecao in ['atividades','pessoas','updates','feitos','config','ocorrencias'];
+    }
+  }
+}

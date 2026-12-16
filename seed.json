@@ -1,0 +1,263 @@
+{
+ "atividades": {
+  "cinedebate": {
+   "grupo": "fds",
+   "horario": "",
+   "lembretes": [
+    {
+     "hora": "08:00",
+     "off": -10,
+     "txt": "Escolher o filme"
+    },
+    {
+     "hora": "08:00",
+     "off": -7,
+     "txt": "Divulgar o cinedebate no grupo"
+    },
+    {
+     "hora": "08:00",
+     "off": -1,
+     "txt": "Lembrar o grupo do cinedebate de amanhã"
+    }
+   ],
+   "nome": "Cinedebate",
+   "notas": "",
+   "ordem": 2,
+   "regra": {
+    "dia": 6,
+    "inicio": "2027-01",
+    "intervalo": 1,
+    "semana": 1,
+    "tipo": "mensal"
+   },
+   "responsaveis": [
+    "Henrique"
+   ]
+  },
+  "excursoes": {
+   "grupo": "fds",
+   "horario": "",
+   "lembretes": [
+    {
+     "hora": "08:00",
+     "off": -21,
+     "txt": "Conversar entre a dupla e definir o destino"
+    },
+    {
+     "hora": "08:00",
+     "off": -7,
+     "txt": "Divulgar a excursão no grupo"
+    },
+    {
+     "hora": "08:00",
+     "off": -1,
+     "txt": "Lembrar o grupo da excursão de amanhã"
+    }
+   ],
+   "nome": "Excursões",
+   "notas": "Bimestral.",
+   "ordem": 3,
+   "regra": {
+    "dia": 6,
+    "inicio": "2027-02",
+    "intervalo": 2,
+    "semana": 3,
+    "tipo": "mensal"
+   },
+   "responsaveis": [
+    "Breno",
+    "Rafael"
+   ]
+  },
+  "meditacao": {
+   "comoDefinir": "O Pe. Jorge avisa antes: cadastre aqui a quarta-feira em que ele estará",
+   "datas": [],
+   "diaFixo": 3,
+   "grupo": "semana",
+   "horario": "",
+   "lembretes": [
+    {
+     "hora": "08:00",
+     "off": -2,
+     "txt": "Divulgar a meditação no grupo (segunda-feira)"
+    },
+    {
+     "hora": "08:00",
+     "off": 0,
+     "txt": "Lembrar a meditação no grupo pela manhã"
+    }
+   ],
+   "nome": "Meditação",
+   "notas": "Mensal, na quarta-feira em que o Pe. Jorge estiver aqui.",
+   "ordem": 5,
+   "regra": {
+    "tipo": "datas"
+   },
+   "responsaveis": [
+    "Gabriel"
+   ],
+   "umPorMes": true
+  },
+  "palestra": {
+   "grupo": "semana",
+   "horario": "",
+   "lembretes": [
+    {
+     "hora": "08:00",
+     "off": 0,
+     "txt": "Conversar entre os dois para planejar a palestra da próxima sexta e conseguir os supernumerários"
+    }
+   ],
+   "nome": "Palestra sexta",
+   "notas": "Supernumerários de cada um:\nHenrique: César, Raphael\nArthur: Pedro Henrique, Augusto",
+   "ordem": 7,
+   "regra": {
+    "dia": 5,
+    "tipo": "semanal"
+   },
+   "responsaveis": [
+    "Henrique",
+    "Arthur"
+   ]
+  },
+  "recolhimento-ceac": {
+   "grupo": "fds",
+   "horario": "",
+   "lembretes": [
+    {
+     "hora": "08:00",
+     "off": -7,
+     "txt": "Divulgar o recolhimento no grupo"
+    },
+    {
+     "hora": "08:00",
+     "off": -1,
+     "txt": "Lembrar o grupo do recolhimento de amanhã"
+    }
+   ],
+   "nome": "Recolhimento CEAC",
+   "notas": "",
+   "ordem": 4,
+   "regra": {
+    "dia": 0,
+    "inicio": "2027-01",
+    "intervalo": 1,
+    "semana": -1,
+    "tipo": "mensal"
+   },
+   "responsaveis": [
+    "Caio"
+   ]
+  },
+  "recolhimento-universitaria": {
+   "comoDefinir": "Cadastre as terças-feiras dos recolhimentos já divulgadas (uma por mês)",
+   "datas": [],
+   "diaFixo": 2,
+   "grupo": "semana",
+   "horario": "",
+   "lembretes": [
+    {
+     "hora": "08:00",
+     "off": -4,
+     "txt": "Avisar do recolhimento no grupo (sexta-feira)"
+    },
+    {
+     "hora": "08:00",
+     "off": 0,
+     "txt": "Lembrar o recolhimento no grupo pela manhã"
+    }
+   ],
+   "nome": "Recolhimento universitária",
+   "notas": "Mensal, numa terça-feira com o Pe. Rafael.",
+   "ordem": 6,
+   "regra": {
+    "tipo": "datas"
+   },
+   "responsaveis": [
+    "Gabriel"
+   ],
+   "umPorMes": true
+  },
+  "tertulia": {
+   "grupo": "semana",
+   "horario": "",
+   "lembretes": [
+    {
+     "hora": "08:00",
+     "off": 0,
+     "txt": "Buscar quem possa dar a próxima tertúlia"
+    }
+   ],
+   "nome": "Tertúlia cultural",
+   "notas": "",
+   "ordem": 8,
+   "regra": {
+    "dia": 4,
+    "tipo": "semanal"
+   },
+   "responsaveis": [
+    "Caio"
+   ]
+  },
+  "visita": {
+   "grupo": "fds",
+   "horario": "",
+   "lembretes": [
+    {
+     "hora": "08:00",
+     "off": -7,
+     "txt": "Divulgar a visita no grupo"
+    },
+    {
+     "hora": "08:00",
+     "off": -1,
+     "txt": "Lembrar o grupo da visita de amanhã"
+    }
+   ],
+   "nome": "Visita aos pobres",
+   "notas": "",
+   "ordem": 1,
+   "regra": {
+    "dia": 6,
+    "inicio": "2027-01",
+    "intervalo": 1,
+    "semana": 2,
+    "tipo": "mensal"
+   },
+   "responsaveis": [
+    "Arthur"
+   ]
+  }
+ },
+ "pessoas": {
+  "arthur": {
+   "nome": "Arthur",
+   "whatsapp": ""
+  },
+  "breno": {
+   "nome": "Breno",
+   "whatsapp": ""
+  },
+  "caio": {
+   "nome": "Caio",
+   "whatsapp": ""
+  },
+  "gabriel": {
+   "nome": "Gabriel",
+   "whatsapp": ""
+  },
+  "henrique": {
+   "nome": "Henrique",
+   "whatsapp": ""
+  },
+  "rafael": {
+   "nome": "Rafael",
+   "whatsapp": ""
+  }
+ },
+ "config": {
+  "geral": {
+   "canva": "https://www.canva.com/design/DAGJ_9ezX58/BdQssBGVeiSpl_5bxMBlLg/edit"
+  }
+ }
+}
