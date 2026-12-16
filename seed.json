@@ -41,7 +41,7 @@
     {
      "hora": "08:00",
      "off": -21,
-     "txt": "Conversar entre a dupla e definir o destino"
+     "txt": "Definir o destino da excursão"
     },
     {
      "hora": "08:00",
@@ -65,8 +65,7 @@
     "tipo": "mensal"
    },
    "responsaveis": [
-    "Breno",
-    "Rafael"
+    "Arthur"
    ]
   },
   "meditacao": {
@@ -225,7 +224,8 @@
     "tipo": "mensal"
    },
    "responsaveis": [
-    "Arthur"
+    "Breno",
+    "Rafael"
    ]
   }
  },
