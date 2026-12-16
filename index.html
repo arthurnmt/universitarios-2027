@@ -389,8 +389,8 @@ function rOc(){const el=$('#oc'),p=ocParse();
     <div class="row" style="margin-top:6px;align-items:center"><button class="btn">Salvar ficha</button><span class="qm">${x.por?'Última edição: '+esc(x.por)+(x.ts?' · '+esc(fts(x.ts)):''):''}</span></div></form>
    <div class="sec" style="margin-top:26px">Checklist desta vez</div>${its.length?its.map(tarefaHTML).join(''):'<p class="vazio">Nada.</p>'}
   </div><div>
-   <div class="card"><div class="sec" style="margin-top:0">Responsáveis</div><div><b>${esc(lista(a.responsaveis||[])||'—')}</b></div>
-    <div class="acts" style="margin:10px 0 0">${(a.responsaveis||[]).filter(n=>n!==me).map(n=>waBtn(n,`Oi, ${n}! Sobre ${a.nome} de ${fdia(d)}: `,'Falar com '+n)).join('')}${cvBtn(a)}<button class="pill" type="button" data-at="${esc(a.k)}">Atividade em geral</button></div>
+   <div class="card"><div class="sec" style="margin-top:0">Responsáveis</div><div><b>${esc(a.todos?'Todos (presença obrigatória)':lista(a.responsaveis||[])||'—')}</b></div>
+    <div class="acts" style="margin:10px 0 0">${(a.todos?[]:(a.responsaveis||[]).filter(n=>n!==me)).map(n=>waBtn(n,`Oi, ${n}! Sobre ${a.nome} de ${fdia(d)}: `,'Falar com '+n)).join('')}${cvBtn(a)}<button class="pill" type="button" data-at="${esc(a.k)}">Atividade em geral</button></div>
     ${a.notas?'<div class="sec">Notas</div><div style="white-space:pre-wrap">'+esc(a.notas)+'</div>':''}</div>
    <div class="sec" style="margin-top:22px">Atualizações desta vez</div>
    <form class="card" id="fou"><label>${me?'Escrever como '+esc(me):'Escolha "Eu sou" no topo para assinar'}<textarea id="fou-t" required></textarea></label><button class="btn">Publicar</button></form>
@@ -412,12 +412,12 @@ let cur=null,editando=false;const dlg=$('#dlg');
 function abrir(k){const a=A[k];if(!a)return;cur=k;editando=false;$('#d-t').textContent=a.nome;$('#d-e').textContent='Editar';
   const prox=ocorr(a,hoje(),add(hoje(),120)).slice(0,5),me=eu(),r=a.responsaveis||[];
   const L=(a.lembretes||[]).map(l=>{const o=-(+l.off||0);return `<li>${o?o+' dia'+(o>1?'s':'')+' antes':'No dia'}${l.hora?', '+esc(l.hora):''}: ${esc(l.txt)}</li>`}).join('');
-  let ct='';if(r.length>1){const de=me&&r.includes(me)?[me]:r;de.forEach(x=>r.filter(y=>y!==x).forEach(y=>ct+=waBtn(y,`Oi, ${y}! Aqui é ${x}. Vamos conversar sobre ${a.nome}?`,me?'Falar com '+y:x+' → '+y)))}
+  let ct='';if(a.todos){}else if(r.length>1){const de=me&&r.includes(me)?[me]:r;de.forEach(x=>r.filter(y=>y!==x).forEach(y=>ct+=waBtn(y,`Oi, ${y}! Aqui é ${x}. Vamos conversar sobre ${a.nome}?`,me?'Falar com '+y:x+' → '+y)))}
   else r.forEach(n=>ct+=waBtn(n,`Olá, ${n}! Sobre ${a.nome}: `,'Mandar mensagem a '+n));
   const datasEd=(a.regra||{}).tipo==='datas'?'<p class="sub" style="margin:0">As datas desta atividade são cadastradas pelo responsável na Agenda, em "Datas que dependem dos padres".</p>':'';
-  $('#d-b').innerHTML=`<dl class="kv"><dt>Quando</dt><dd>${esc(regraTxt(a))}${a.horario?' · '+esc(a.horario):''}</dd><dt>Responsáveis</dt><dd><b>${esc(lista(r)||'—')}</b></dd><dt>Próximas datas</dt><dd>${prox.length?prox.map(d=>`<a href="${esc(ohref(a,d))}">${esc(fdia(efd(a,d)))}</a>`).join('\n'):'Nenhuma definida'}</dd>${a.notas?`<dt>Notas</dt><dd>${esc(a.notas)}</dd>`:''}</dl>${datasEd}
+  $('#d-b').innerHTML=`<dl class="kv"><dt>Quando</dt><dd>${esc(regraTxt(a))}${a.horario?' · '+esc(a.horario):''}</dd><dt>Responsáveis</dt><dd><b>${esc(a.todos?'Todos (presença obrigatória)':lista(r)||'—')}</b></dd><dt>Próximas datas</dt><dd>${prox.length?prox.map(d=>`<a href="${esc(ohref(a,d))}">${esc(fdia(efd(a,d)))}</a>`).join('\n'):'Nenhuma definida'}</dd>${a.notas?`<dt>Notas</dt><dd>${esc(a.notas)}</dd>`:''}</dl>${datasEd}
   <div class="sec">Lembretes de cada responsável</div>${L?'<ul style="margin:0;padding-left:20px">'+L+'</ul>':'<p class="vazio">Nenhum lembrete.</p>'}
-  <div class="sec">Contato e anúncio</div><div class="acts" style="margin:0">${ct||'<span class="vazio">Sem responsável</span>'}${cvBtn(a)}</div>
+  ${a.todos?'':`<div class="sec">Contato e anúncio</div><div class="acts" style="margin:0">${ct||'<span class="vazio">Sem responsável</span>'}${cvBtn(a)}</div>`}
   <div class="sec">Atualizações</div><form id="fu"><label>${me?'Escrever como '+esc(me):'Escolha "Eu sou" no topo para assinar'}<textarea id="fu-t" required placeholder="Ex.: convidei 3 pessoas, falta confirmar o local…"></textarea></label><button class="btn">Publicar atualização</button></form><div id="d-u" style="margin-top:12px">${updsDe(k).map(u=>updHTML(u)).join('')||'<p class="vazio">Nenhuma atualização ainda.</p>'}</div>`;
   if(!dlg.open)dlg.showModal()}
 function editar(k){const a=A[k],r=a.regra||{tipo:'semanal',dia:6};editando=true;$('#d-e').textContent='Cancelar';
