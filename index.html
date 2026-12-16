@@ -281,9 +281,9 @@ function tarefaHTML(t){const me=eu(),f=F[t.key];
   let acts=`<a class="pill" href="${esc(ohref(t.a,t.orig))}">Abrir ficha</a>`;
   if(t.tp==='lb'&&ANUN.test(t.txt))acts+=cvBtn(t.a);
   if(me&&t.quem.includes(me))acts+=`<a class="pill" href="${esc(gcal(t))}" target="_blank" rel="noopener">Pôr na minha agenda</a>`;
-  if(me&&t.quem.includes(me)&&outros.length)outros.forEach(n=>acts+=waBtn(n,`Oi, ${n}! Sobre ${t.a.nome}: ${t.txt} (${fdia(t.d)}). Vamos combinar?`,'Falar com '+n));
+  if(t.a.todos){}else if(me&&t.quem.includes(me)&&outros.length)outros.forEach(n=>acts+=waBtn(n,`Oi, ${n}! Sobre ${t.a.nome}: ${t.txt} (${fdia(t.d)}). Vamos combinar?`,'Falar com '+n));
   else if(!me||!t.quem.includes(me))t.quem.forEach(n=>acts+=waBtn(n,msgTarefa(t,n),'Avisar '+n));
-  return `<div class="tarefa ${t.tp}${f?' feito':''}"><input type="checkbox" class="chk" data-f="${esc(t.key)}" ${f?'checked':''} aria-label="Feito"><div><div class="tx">${esc(t.txt)}${tag}</div><div class="qm">${t.tp!=='ev'?esc(t.a.nome)+ref+' · ':''}<b>${esc(lista(t.quem)||'sem responsável')}</b>${t.hora&&t.tp==='lb'?' · '+esc(t.hora):''}${t.resp?' · do dia: <b>'+esc(t.resp)+'</b>':''}${f?' · feito por '+esc(f.por||'alguém'):''}</div></div><div class="acts">${acts}</div></div>`}
+  return `<div class="tarefa ${t.tp}${f?' feito':''}"><input type="checkbox" class="chk" data-f="${esc(t.key)}" ${f?'checked':''} aria-label="Feito"><div><div class="tx">${esc(t.txt)}${tag}</div><div class="qm">${t.tp!=='ev'?esc(t.a.nome)+ref+' · ':''}<b>${esc(t.a.todos?'Todos':lista(t.quem)||'sem responsável')}</b>${t.hora&&t.tp==='lb'?' · '+esc(t.hora):''}${t.resp?' · do dia: <b>'+esc(t.resp)+'</b>':''}${f?' · feito por '+esc(f.por||'alguém'):''}</div></div><div class="acts">${acts}</div></div>`}
 
 function rAgenda(){const me=eu(),t0=hoje(),pend=tarefas(INICIO,add(t0,-1),true).filter(t=>!F[t.key]&&(!me||t.quem.includes(me)));
   let it=tarefas(t0,add(t0,14),true);if(me)it=it.filter(t=>t.quem.includes(me));
@@ -297,7 +297,7 @@ function rAgenda(){const me=eu(),t0=hoje(),pend=tarefas(INICIO,add(t0,-1),true).
   if(!ks.length&&!pend.length)h+='<p class="vazio">Nada nos próximos 14 dias.</p>';
   $('#ag-l').innerHTML=h}
 
-function rDuplas(){const me=eu(),ds=ats().filter(a=>(a.responsaveis||[]).length>1);
+function rDuplas(){const me=eu(),ds=ats().filter(a=>!a.todos&&(a.responsaveis||[]).length>1);
   $('#duplas').innerHTML=ds.length?ds.map(a=>{const r=a.responsaveis,prox=ocorr(a,hoje(),add(hoje(),120))[0];let b='';
     const de=me&&r.includes(me)?[me]:r;
     de.forEach(x=>r.filter(y=>y!==x).forEach(y=>b+=waBtn(y,`Oi, ${y}! Aqui é ${x}. Vamos conversar sobre ${a.nome}${prox?' ('+fdia(prox)+')':''}?`,me?'Falar com '+y:x+' → '+y)));
