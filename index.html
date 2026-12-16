@@ -258,7 +258,7 @@ const okey=(a,o)=>a.k+'_'+ymd(o);
 const efd=(a,o)=>{const x=O[okey(a,o)];return (a.regra||{}).tipo!=='datas'&&x&&/^\d{4}-\d{2}-\d{2}$/.test(x.data||'')?pd(x.data):o};
 const ehora=(a,o)=>(O[okey(a,o)]||{}).horario||a.horario||'';
 const ohref=(a,o)=>'#o-'+a.k+'-'+ymd(o);
-function atual(a){return ocorr(a,INICIO,add(hoje(),400)).find(o=>!F[okey(a,o)+'_a'])}
+function atual(a){if(a.todos)return ocorr(a,hoje(),add(hoje(),400))[0];return ocorr(a,INICIO,add(hoje(),400)).find(o=>!F[okey(a,o)+'_a'])}
 function tarefas(de,ate,gate){const it=[];
   ats().forEach(a=>{const L=a.lembretes||[],mx=Math.max(0,...L.map(l=>-(+l.off||0)));
     let os_;if(gate){const c=atual(a);if(!c)return;os_=[c]}else os_=ocorr(a,add(de,-45),add(ate,mx+45));
@@ -308,7 +308,7 @@ const fts=ts=>{const d=new Date(ts);return d.getDate()+'/'+(d.getMonth()+1)+' à
 const updHTML=(u,nome)=>`<div class="upd"><div class="h"><b>${esc(u.autor||'Alguém')}</b>${nome?' em '+esc(A[u.at]?.nome||''):''}${u.oc?' ('+esc(fcur(pd(u.oc)))+')':''} · ${esc(fts(u.ts))}</div><div class="t">${esc(u.texto)}</div></div>`;
 function rUltimas(){const u=updsDe().slice(0,6);$('#ultimas').innerHTML=u.length?u.map(x=>updHTML(x,1)).join(''):'<p class="vazio">Nada ainda. Abra uma atividade para escrever.</p>'}
 
-function rLista(){const me=eu(),G={fds:'Final de semana',semana:'Dia de semana'},gs={};
+function rLista(){const me=eu(),G={compromisso:'Compromissos de todos',fds:'Final de semana',semana:'Dia de semana'},gs={};
   ats().forEach(a=>(gs[a.grupo||'outras']=gs[a.grupo||'outras']||[]).push(a));
   $('#lista').innerHTML=Object.keys(gs).length?Object.entries(gs).map(([g,l])=>`<div class="grp">${esc(G[g]||'Outras')}</div><div class="grade">${l.map(a=>{const p=ocorr(a,hoje(),add(hoje(),120))[0],n=updsDe(a.k).length;
     return `<button class="at" data-at="${esc(a.k)}"><div class="n">${esc(a.nome)}${me&&(a.responsaveis||[]).includes(me)?'<span class="tag">sua</span>':''}</div><div class="r">${esc(regraTxt(a))}</div><div class="r"><b>${esc(lista(a.responsaveis||[])||'Sem responsável')}</b></div><div class="x">${p?'Próxima: '+esc(fdia(p)):((a.regra||{}).tipo==='datas'?'Aguardando a data dos padres':'Sem data definida')}${n?' · '+n+' atualizaç'+(n>1?'ões':'ão'):''}</div></button>`}).join('')}</div>`).join(''):'<p class="vazio">Nenhuma atividade.</p>'}

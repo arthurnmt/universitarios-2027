@@ -120,23 +120,18 @@
    ]
   },
   "recolhimento-ceac": {
-   "grupo": "fds",
+   "grupo": "compromisso",
    "horario": "",
    "lembretes": [
     {
-     "hora": "08:00",
-     "off": -7,
-     "txt": "Divulgar o recolhimento no grupo"
-    },
-    {
-     "hora": "08:00",
      "off": -1,
-     "txt": "Lembrar o grupo do recolhimento de amanhã"
+     "hora": "08:00",
+     "txt": "Amanhã é o Recolhimento CEAC: presença de todos"
     }
    ],
    "nome": "Recolhimento CEAC",
-   "notas": "",
-   "ordem": 4,
+   "notas": "Compromisso de todos: presença obrigatória no último domingo do mês. Não é uma atividade organizada pelo círculo.",
+   "ordem": 0,
    "regra": {
     "dia": 0,
     "inicio": "2027-01",
@@ -145,8 +140,14 @@
     "tipo": "mensal"
    },
    "responsaveis": [
-    "Caio"
-   ]
+    "Arthur",
+    "Breno",
+    "Caio",
+    "Gabriel",
+    "Henrique",
+    "Rafael"
+   ],
+   "todos": true
   },
   "recolhimento-universitaria": {
    "comoDefinir": "Cadastre as terças-feiras dos recolhimentos já divulgadas (uma por mês)",
